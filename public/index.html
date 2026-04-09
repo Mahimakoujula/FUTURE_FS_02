@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Client Lead Management System - Mini CRM for tracking leads and follow-ups.">
+  <title>Client Lead CRM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div>
+        <h1>Client Lead CRM</h1>
+        <p>A simple lead tracking system for website inquiries and follow-ups.</p>
+      </div>
+      <button id="open-contact" class="btn secondary">Send Lead</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel grid-2">
+      <div class="box">
+        <h2>Website Contact Form</h2>
+        <p>Collect leads from your website and store them in the CRM dashboard.</p>
+        <form id="lead-form" class="form-box">
+          <label>Name</label>
+          <input type="text" name="name" placeholder="Enter full name" required>
+          <label>Email</label>
+          <input type="email" name="email" placeholder="Enter email address" required>
+          <label>Source</label>
+          <input type="text" name="source" placeholder="i.e. Portfolio site, referral" value="Website Contact Form">
+          <label>Message</label>
+          <textarea name="message" rows="4" placeholder="Enter lead message" required></textarea>
+          <button class="btn">Submit Lead</button>
+          <p id="lead-form-status" class="status-message"></p>
+        </form>
+      </div>
+
+      <div class="box admin-box">
+        <h2>Admin Login</h2>
+        <p>Login to manage leads, update statuses, and add follow-up notes.</p>
+        <form id="login-form" class="form-box">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="admin" required>
+          <label>Password</label>
+          <input type="password" name="password" placeholder="password123" required>
+          <button class="btn">Login</button>
+          <p id="login-status" class="status-message"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard-section" class="dashboard hidden">
+      <div class="dashboard-header">
+        <h2>Admin Dashboard</h2>
+        <div class="dashboard-actions">
+          <span id="lead-count"></span>
+          <button id="logout-btn" class="btn secondary">Logout</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3 id="stat-total">0</h3>
+          <p>Total Leads</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="stat-new">0</h3>
+          <p>New Leads</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="stat-contacted">0</h3>
+          <p>Contacted</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="stat-converted">0</h3>
+          <p>Converted</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="stat-conversion">0%</h3>
+          <p>Conversion Rate</p>
+        </div>
+      </div>
+
+      <div class="search-filter">
+        <input type="text" id="search-box" placeholder="Search by name or email..." class="search-input">
+        <select id="filter-status" class="filter-select">
+          <option value="all">All Status</option>
+          <option value="new">New</option>
+          <option value="contacted">Contacted</option>
+          <option value="converted">Converted</option>
+        </select>
+      </div>
+
+      <div id="lead-list" class="lead-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
